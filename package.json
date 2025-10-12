@@ -1,0 +1,45 @@
+{
+  "name": "cloud-run-hackathon",
+  "version": "1.0.0",
+  "description": "A cloud-native application built for Google Cloud Run Hackathon with AI agents",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=frontend\" \"npm run dev --workspace=backend\"",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "gcloud:deploy": "gcloud run deploy --source .",
+    "prepare": "husky install"
+  },
+  "keywords": [
+    "cloud-run",
+    "google-cloud",
+    "hackathon",
+    "microservices",
+    "nextjs",
+    "express",
+    "typescript"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.55.0",
+    "husky": "^8.0.3",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

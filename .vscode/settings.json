@@ -1,0 +1,182 @@
+{
+  // Spell Checker Configuration
+  "cSpell.words": [
+    // Google Cloud Platform
+    "gcloud",
+    "googleapis",
+    "cloudbuild",
+    "cloudrun",
+    "Firestore",
+    "Pub/Sub",
+    "pubsub",
+
+    // Cloud Run Specific
+    "microservices",
+    "containerization",
+    "autoscaling",
+    "healthz",
+    "SIGTERM",
+
+    // Docker & Containers
+    "Dockerfile",
+    "Dockerfiles",
+    "dockerignore",
+    "containerd",
+    "buildx",
+    "multistage",
+    "Kaniko",
+
+    // Windows/macOS specific
+    "encryptable",
+    "ehthumbs",
+    "dtmp",
+    "lighthouseci",
+    "doctrees",
+    "cloudsdktool",
+
+    // JavaScript/Node.js
+    "npm",
+    "npx",
+    "nodejs",
+    "pnpm",
+    "turborepo",
+    "tsconfig",
+    "eslintcache",
+    "stylelintcache",
+
+    // Frameworks & Libraries
+    "Next.js",
+    "nextjs",
+    "Tailwind",
+    "Vite",
+    "React",
+    "TypeScript",
+    "Express",
+    "FastAPI",
+
+    // AI/ML
+    "Gemini",
+    "Gemma",
+    "OpenAI",
+    "LLMs",
+
+    // CI/CD & DevOps
+    "CI/CD",
+    "CICD",
+    "Github",
+    "workflows",
+    "deployments",
+    "kubectl",
+    "kubernetes",
+
+    // Database & Storage
+    "PostgreSQL",
+    "postgres",
+    "MongoDB",
+    "firestore",
+    "realtime",
+
+    // Authentication & Security
+    "OAuth",
+    "JWT",
+    "auth",
+    "CORS",
+    "HTTPS",
+
+    // Project Specific
+    "hackathon",
+    "drawio",
+    "wireframes",
+    "roadmap",
+
+    // Common Technical Terms
+    "API",
+    "APIs",
+    "REST",
+    "GraphQL",
+    "webhook",
+    "webhooks",
+    "async",
+    "await",
+    "localhost",
+    "env",
+    "config",
+    "utils",
+    "middleware",
+
+    // File Extensions & Formats
+    "yaml",
+    "yml",
+    "json",
+    "md",
+    "tsx",
+    "jsx",
+    "mjs",
+
+    // Terraform (if used)
+    "tfstate",
+    "terraform",
+
+    // Linting & Testing
+    "eslint",
+    "prettier",
+    "Jest",
+    "Vitest",
+    "Playwright",
+    "e2e",
+
+    // Common Abbreviations
+    "repo",
+    "repos",
+    "dir",
+    "dirs",
+    "tmp",
+    "temp",
+    "admin",
+    "docs",
+    "src",
+    "dist",
+    "pkg",
+    "CODEOWNERS",
+    "HIGHCPU"
+  ],
+
+  // Ignore spell checking in these paths
+  "cSpell.ignorePaths": [
+    "node_modules",
+    ".git",
+    ".vscode",
+    "dist",
+    "build",
+    "out",
+    "coverage",
+    "*.log",
+    "package-lock.json",
+    "yarn.lock",
+    "pnpm-lock.yaml"
+  ],
+
+  // Additional VS Code settings for the project
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // File associations
+  "files.associations": {
+    "*.yaml": "yaml",
+    "*.yml": "yaml",
+    "Dockerfile*": "dockerfile",
+    ".env*": "dotenv"
+  },
+
+  // Exclude from file watcher
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true
+  }
+}

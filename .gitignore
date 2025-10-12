@@ -1,22 +1,18 @@
-# Dependencies
+# Cloud Run Hackathon Project - .gitignore
+
+# ==============================================================================
+# DEPENDENCIES & NODE MODULES
+# ==============================================================================
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
+lerna-debug.log*
+.pnpm-debug.log*
 
-# Production builds
-build/
-dist/
-out/
-.next/
-.nuxt/
-.output/
-
-# Environment variables
+# ==============================================================================
+# ENVIRONMENT & SECRETS
+# ==============================================================================
 .env
 .env.local
 .env.development.local
@@ -24,166 +20,251 @@ out/
 .env.production.local
 .env.*.local
 
-# Google Cloud
-.gcloud/
+# Google Cloud Service Account Keys
+*.json
 key.json
-service-account.json
+service-account-key.json
 gcp-key.json
-*-key.json
-credentials.json
 
-# IDE and editors
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-Thumbs.db
+# ==============================================================================
+# BUILD OUTPUTS & DISTRIBUTION
+# ==============================================================================
+dist/
+build/
+out/
+coverage/
+.nyc_output/
 
-# Logs
-logs/
+# Frontend builds
+frontend/build/
+frontend/dist/
+frontend/.next/
+frontend/out/
+
+# Backend builds
+backend/build/
+backend/dist/
+
+# ==============================================================================
+# DEVELOPMENT TOOLS & CACHE
+# ==============================================================================
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+
+# Webpack
+.webpack/
+
+# Vite
+.vite/
+
+# Next.js
+.next/
+next-env.d.ts
+
+# ==============================================================================
+# LOGS & DEBUGGING
+# ==============================================================================
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-
-# Runtime data
-pids/
+logs/
 *.pid
 *.seed
 *.pid.lock
 
-# Coverage directory used by tools like istanbul
-coverage/
-*.lcov
-.nyc_output/
+# Cloud Run logs (if downloaded locally)
+cloud-run-logs/
+deployment-logs/
 
-# Dependency directories
-jspm_packages/
-
-# TypeScript cache
-*.tsbuildinfo
-
-# Optional npm cache directory
-.npm
-
-# Optional eslint cache
-.eslintcache
-
-# Microbundle cache
-.rpt2_cache/
-.rts2_cache_cjs/
-.rts2_cache_es/
-.rts2_cache_umd/
-
-# Optional REPL history
-.node_repl_history
-
-# Output of 'npm pack'
-*.tgz
-
-# Yarn Integrity file
-.yarn-integrity
-
-# parcel-bundler cache (https://parceljs.org/)
-.cache
-.parcel-cache
-
-# Next.js
-.next/
-
-# Nuxt.js
-.nuxt/
-.output/
-
-# Gatsby files
-.cache/
-public/
-
-# Storybook build outputs
-.out
-.storybook-out
-
-# Temporary folders
-tmp/
-temp/
-
-# Docker
-*.tar
+# ==============================================================================
+# DOCKER & CONTAINERIZATION
+# ==============================================================================
+# Docker volumes and temp files
+.dockerignore.backup
 docker-compose.override.yml
+.docker/
 
-# Testing
-.coverage/
-coverage/
-.jest/
-jest.config.js.backup
+# ==============================================================================
+# DATABASE & STORAGE
+# ==============================================================================
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
 
-# Python (if using Python services)
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
+# Firestore emulator
+.firestore/
+firestore-debug.log
 
-# Go (if using Go services)
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-*.test
-*.out
-go.work
+# ==============================================================================
+# GOOGLE CLOUD SPECIFIC
+# ==============================================================================
+# Cloud SDK
+.gcloud/
+.config/gcloud/
 
-# Java (if using Java services)
-*.class
-*.jar
-*.war
-*.ear
-*.zip
-*.tar.gz
-*.rar
-target/
+# Cloud Build local
+.cloudbuild/
 
-# Terraform (if using Infrastructure as Code)
+# Terraform (if used for infrastructure)
 *.tfstate
 *.tfstate.*
 .terraform/
 .terraform.lock.hcl
 
-# Secrets and certificates
-*.pem
-*.key
-*.crt
-*.csr
-*.p12
-*.pfx
+# ==============================================================================
+# TESTING
+# ==============================================================================
+# Test results
+test-results/
+playwright-report/
+test-report/
 
-# OS generated files
+# Coverage reports
+coverage/
+.nyc_output/
+*.lcov
+
+# ==============================================================================
+# IDE & EDITOR FILES
+# ==============================================================================
+# VS Code (excluding settings.json which contains spell checker config)
+.vscode/launch.json
+.vscode/extensions.json
+.vscode/tasks.json
+!.vscode/settings.json
+!.vscode/recommended-extensions.json
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# ==============================================================================
+# OPERATING SYSTEM FILES
+# ==============================================================================
+# macOS
 .DS_Store
-.DS_Store?
+.AppleDouble
+.LSOverride
+Icon?
 ._*
 .Spotlight-V100
 .Trashes
-ehthumbs.db
+
+# Windows
 Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
 
-# Cloud Run specific
-service-*.yaml.backup
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ==============================================================================
+# TEMPORARY & BACKUP FILES
+# ==============================================================================
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Backup files
+*.bak
 *.backup
+*.orig
 
-# Draw.io backups
+# ==============================================================================
+# DOCUMENTATION BUILDS
+# ==============================================================================
+# Generated documentation
+docs/_build/
+docs/.doctrees/
+
+# Draw.io backups and exports
 *.drawio.bkp
 *.drawio.dtmp
 
-# Local development
-.local/
-local/
-dev-data/
+# ==============================================================================
+# DEPLOYMENT & STAGING
+# ==============================================================================
+# Staging environment files
+staging/
+.staging/
+
+# Deployment artifacts
+deployment/
+.deployment/
+
+# ==============================================================================
+# SECURITY & MONITORING
+# ==============================================================================
+# Security scan results
+security-reports/
+vulnerability-reports/
+
+# Performance monitoring
+.lighthouseci/
+
+# ==============================================================================
+# PROJECT SPECIFIC
+# ==============================================================================
+# Hackathon submission artifacts (keep these organized)
+submission/temp/
+demo-videos/raw/
+
+# User uploads (if storing locally during development)
+uploads/
+user-files/
+
+# Generated API documentation
+api-docs/generated/
+
+# ==============================================================================
+# KEEP THESE FILES (NEGATE PATTERNS)
+# ==============================================================================
+# Keep important config examples
+!.env.example
+!.env.template
+!docker-compose.example.yml
+
+# Keep documentation templates
+!docs/templates/
+!*.md
+
+# Keep GitHub workflows and templates
+!.github/
+
+# Keep Docker files
+!Dockerfile*
+!.dockerignore
+!docker-compose.yml
+
+# Keep essential config files
+!package.json
+!tsconfig.json
+!tailwind.config.js
+!next.config.js

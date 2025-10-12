@@ -1,0 +1,60 @@
+# Cloud Run Hackathon - CI/CD Pipeline
+# This workflow will be updated as the project develops
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # Validate project structure and run basic checks
+  validate:
+    name: Validate Project
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate project structure
+        run: |
+          echo "✅ Validating project structure..."
+          echo "📁 Frontend directory exists: $(test -d frontend && echo "Yes" || echo "No")"
+          echo "📁 Backend directory exists: $(test -d backend && echo "Yes" || echo "No")"
+          echo "📁 Docs directory exists: $(test -d docs && echo "Yes" || echo "No")"
+          echo "📄 README.md exists: $(test -f README.md && echo "Yes" || echo "No")"
+          echo "📄 LICENSE exists: $(test -f LICENSE && echo "Yes" || echo "No")"
+          echo "✅ Project structure validation complete!"
+
+      - name: Check for TODO items
+        run: |
+          echo "🔍 Checking for development TODOs..."
+          grep -r "TODO\|FIXME\|HACK" --include="*.md" . || echo "No TODOs found in markdown files"
+          echo "✅ TODO check complete!"
+
+  # Future deployment job (disabled until services are ready)
+  prepare-deploy:
+    name: Prepare Deployment
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deployment readiness check
+        run: |
+          echo "🚀 Checking deployment readiness..."
+          echo "📦 Frontend Dockerfile: $(test -f frontend/Dockerfile && echo "Ready" || echo "Not ready")"
+          echo "📦 Backend Dockerfile: $(test -f backend/Dockerfile && echo "Ready" || echo "Not ready")"
+          echo "⚙️  Cloud Build config: $(test -f cloudbuild.yaml && echo "Ready" || echo "Not ready")"
+          echo ""
+          echo "🔧 To enable deployment:"
+          echo "1. Add GCP_PROJECT_ID to repository secrets"
+          echo "2. Add GCP_SA_KEY to repository secrets"
+          echo "3. Create Dockerfile in frontend/ and backend/"
+          echo "4. Implement service applications"
+          echo ""
+          echo "✅ Deployment preparation complete!"
