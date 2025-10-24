@@ -32,9 +32,7 @@
         "typescript.tsdk": "node_modules/typescript/lib",
         "css.validate": true,
         "css.lint.unknownAtRules": "ignore",
-        "tailwindCSS.experimental.classRegex": [
-          ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
-        ],
+        "tailwindCSS.experimental.classRegex": [["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]],
         "files.associations": {
           "*.css": "tailwindcss"
         }

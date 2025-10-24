@@ -15,8 +15,12 @@
     "dev:all": "concurrently \"npm run dev --workspace=frontend\" \"npm run dev --workspace=backend\" \"npm run dev --workspace=agents\" \"npm run dev --workspace=gpu-service\"",
     "build": "npm run build --workspaces",
     "test": "npm run test --workspaces",
-    "lint": "npm run lint --workspaces",
+    "lint": "eslint . --ext .ts,.tsx --max-warnings 0",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "type-check": "tsc --noEmit && npm run type-check --workspaces --if-present",
+    "lint-staged": "lint-staged",
     "docker:build:all": "docker build -t hackathon-frontend ./frontend && docker build -t hackathon-backend ./backend && docker build -t hackathon-agents ./agents && docker build -t hackathon-gpu ./gpu-service",
     "docker:build:frontend": "docker build -t hackathon-frontend ./frontend",
     "docker:build:backend": "docker build -t hackathon-backend ./backend",
@@ -28,6 +32,15 @@
     "gcloud:deploy:agents": "gcloud run services replace agents/service.yaml",
     "gcloud:deploy:gpu": "gcloud run services replace gpu-service/service.yaml",
     "prepare": "husky install"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.{js,jsx,json,md}": [
+      "prettier --write"
+    ]
   },
   "keywords": [
     "cloud-run",
@@ -42,10 +55,15 @@
   "license": "Apache-2.0",
   "devDependencies": {
     "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
     "concurrently": "^8.2.2",
     "eslint": "^8.55.0",
+    "eslint-config-prettier": "^10.1.8",
     "husky": "^8.0.3",
-    "prettier": "^3.1.1",
+    "lint-staged": "^16.2.6",
+    "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "^0.7.1",
     "typescript": "^5.3.3"
   },
   "engines": {

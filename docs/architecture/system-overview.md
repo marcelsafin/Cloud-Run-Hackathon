@@ -32,11 +32,13 @@ graph TB
 ## Service Communication
 
 ### Synchronous Communication (HTTP/REST)
+
 - Frontend ↔ API Gateway
 - API Gateway ↔ All Backend Services
 - Inter-service calls for immediate responses
 
 ### Asynchronous Communication (Pub/Sub)
+
 - Data processing events
 - Notification triggers
 - Audit logging
@@ -45,6 +47,7 @@ graph TB
 ## Data Flow
 
 ### User Request Flow
+
 1. User interacts with Frontend (React)
 2. Frontend calls API Gateway
 3. API Gateway authenticates with Auth Service
@@ -53,6 +56,7 @@ graph TB
 6. Response propagated back to user
 
 ### Background Processing Flow
+
 1. User uploads file or triggers process
 2. API Gateway publishes event to Pub/Sub
 3. Data Processor subscribes and processes
@@ -63,6 +67,7 @@ graph TB
 ## Deployment Architecture
 
 ### Google Cloud Services Used
+
 - **Cloud Run**: Container hosting
 - **Cloud Build**: CI/CD pipeline
 - **Firestore**: NoSQL database
@@ -73,6 +78,7 @@ graph TB
 - **Identity & Access Management**: Security
 
 ### Networking
+
 - All services in same VPC
 - Private service communication
 - External load balancer for frontend
@@ -81,12 +87,14 @@ graph TB
 ## Scalability Considerations
 
 ### Auto-scaling
+
 - Each Cloud Run service scales independently
 - CPU and memory-based scaling
 - Request-based scaling
 - Cold start optimization
 
 ### Performance
+
 - CDN for static assets
 - Database connection pooling
 - Caching strategies

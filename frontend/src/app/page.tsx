@@ -14,22 +14,31 @@
  * limitations under the License.
  */
 
+import SubmissionForm from '@/components/SubmissionForm';
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">
+    <main className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-12">
+      {/* Header */}
+      <div className="mb-12 text-center">
+        <h1 className="mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-5xl font-bold text-transparent">
           🤖 AI Submission Analyzer
         </h1>
-        <p className="text-xl text-gray-600 mb-8">
+        <p className="mb-2 text-xl text-gray-600">
           Cloud Run Hackathon - Multi-Agent Analysis Platform
         </p>
-        <div className="bg-blue-50 p-6 rounded-lg">
-          <p className="text-sm text-gray-700">
-            Powered by Google Gemini, Gemma & Agent Development Kit
-          </p>
-        </div>
+        <p className="text-sm text-gray-500">
+          Powered by Google Gemini, Gemma & Agent Development Kit
+        </p>
+      </div>
+
+      {/* Submission Form */}
+      <SubmissionForm />
+
+      {/* Footer */}
+      <div className="mt-12 text-center text-sm text-gray-500">
+        <p>Built with Next.js, Express, and deployed on Google Cloud Run</p>
       </div>
     </main>
-  )
+  );
 }

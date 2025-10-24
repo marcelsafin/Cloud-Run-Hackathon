@@ -12,9 +12,11 @@ This directory contains instructions and templates for creating architecture dia
 ## Recommended Diagrams to Create
 
 ### 1. System Overview (`system-overview.drawio`)
+
 **Purpose**: High-level architecture showing all services and their relationships
 
 **Elements to Include**:
+
 - Users/Clients
 - Load Balancer
 - Frontend Service (Cloud Run)
@@ -24,15 +26,18 @@ This directory contains instructions and templates for creating architecture dia
 - External integrations
 
 **Template Style**:
+
 - Use Google Cloud icons from draw.io library
 - Color code by service type (Frontend: Blue, Backend: Green, Storage: Orange)
 - Show data flow with arrows
 - Include port numbers and protocols
 
 ### 2. Microservices Detail (`microservices-detail.drawio`)
+
 **Purpose**: Detailed view of microservices architecture
 
 **Elements to Include**:
+
 - Each microservice with internal components
 - API endpoints and methods
 - Database schemas and relationships
@@ -40,9 +45,11 @@ This directory contains instructions and templates for creating architecture dia
 - Security boundaries
 
 ### 3. Data Flow Diagram (`data-flow.drawio`)
+
 **Purpose**: Show how data moves through the system
 
 **Elements to Include**:
+
 - User interactions
 - API request/response flows
 - Background processing pipelines
@@ -50,9 +57,11 @@ This directory contains instructions and templates for creating architecture dia
 - Data transformation steps
 
 ### 4. Deployment Architecture (`deployment.drawio`)
+
 **Purpose**: Infrastructure and deployment view
 
 **Elements to Include**:
+
 - Google Cloud regions and zones
 - Cloud Run services and scaling configuration
 - Network topology
@@ -60,9 +69,11 @@ This directory contains instructions and templates for creating architecture dia
 - Monitoring and logging setup
 
 ### 5. UI Wireframes (`ui-wireframes.drawio`)
+
 **Purpose**: Frontend user interface mockups
 
 **Elements to Include**:
+
 - Main dashboard layout
 - User authentication flows
 - Data upload and processing screens
@@ -72,6 +83,7 @@ This directory contains instructions and templates for creating architecture dia
 ## Draw.io Best Practices
 
 ### Styling Guidelines
+
 - **Colors**: Use consistent color scheme
   - Primary: #4285f4 (Google Blue)
   - Secondary: #34a853 (Google Green)
@@ -83,12 +95,14 @@ This directory contains instructions and templates for creating architecture dia
 - **Lines**: Use different line styles for different types of connections
 
 ### Organization
+
 - Group related elements
 - Use layers for complex diagrams
 - Add notes and annotations
 - Include legends and keys
 
 ### Export Options
+
 - Save as `.drawio` for editing
 - Export as `.png` for documentation
 - Export as `.svg` for scalable graphics
@@ -96,12 +110,14 @@ This directory contains instructions and templates for creating architecture dia
 ## Quick Start Templates
 
 ### Google Cloud Icons
+
 1. In draw.io, go to "More Shapes"
 2. Search for "Google Cloud Platform"
 3. Enable the GCP icon library
 4. Drag and drop relevant icons
 
 ### Recommended Shapes
+
 - **Cloud Run**: Use container/docker icons
 - **Firestore**: Use document database icons
 - **Pub/Sub**: Use message queue icons
@@ -109,6 +125,7 @@ This directory contains instructions and templates for creating architecture dia
 - **Load Balancer**: Use network load balancer icons
 
 ## File Naming Convention
+
 - `system-overview.drawio` - Overall architecture
 - `microservices-detail.drawio` - Service internals
 - `data-flow.drawio` - Data movement
@@ -117,13 +134,16 @@ This directory contains instructions and templates for creating architecture dia
 - `security-model.drawio` - Security architecture
 
 ## Version Control
+
 - Commit `.drawio` files to git
 - Include exported images in documentation
 - Add meaningful commit messages for diagram changes
 - Review diagrams during code reviews
 
 ---
+
 **Next Steps**:
+
 1. Start with system-overview.drawio
 2. Create basic microservices layout
 3. Add data flow arrows

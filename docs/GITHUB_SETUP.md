@@ -3,6 +3,7 @@
 ## Step 1: Create GitHub Repository
 
 ### Option A: Create via GitHub Web Interface
+
 1. Go to [GitHub.com](https://github.com) and sign in
 2. Click the "+" icon → "New repository"
 3. Fill in repository details:
@@ -13,6 +14,7 @@
 4. Click "Create repository"
 
 ### Option B: Create via GitHub CLI
+
 ```bash
 # Install GitHub CLI if not already installed
 brew install gh  # macOS
@@ -39,6 +41,7 @@ git push -u origin main
 ## Step 3: Set up Repository Settings
 
 ### Branch Protection
+
 1. Go to repository → Settings → Branches
 2. Add rule for `main` branch:
    - ✅ Require a pull request before merging
@@ -46,7 +49,9 @@ git push -u origin main
    - ✅ Restrict pushes that create files larger than 100MB
 
 ### Repository Topics
+
 Add these topics in Settings → General:
+
 - `cloud-run`
 - `google-cloud`
 - `hackathon`
@@ -55,6 +60,7 @@ Add these topics in Settings → General:
 - `serverless`
 
 ### Security
+
 1. Settings → Security → Code security and analysis
 2. Enable:
    - ✅ Dependency graph
@@ -66,11 +72,13 @@ Add these topics in Settings → General:
 For CI/CD pipeline, add these secrets in Settings → Secrets and variables → Actions:
 
 ### Required Secrets
+
 - `GCP_PROJECT_ID`: Your Google Cloud Project ID
 - `GCP_SA_KEY`: Service account JSON key for Cloud Run deployment
 - `SLACK_WEBHOOK`: (Optional) For deployment notifications
 
 ### Creating Google Cloud Service Account
+
 ```bash
 # Create service account
 gcloud iam service-accounts create hackathon-deployer \
@@ -100,16 +108,21 @@ gcloud iam service-accounts keys create key.json \
 ## Step 5: Repository Templates
 
 ### Issue Templates
+
 Create `.github/ISSUE_TEMPLATE/`:
+
 - `bug_report.md`
 - `feature_request.md`
 - `question.md`
 
 ### Pull Request Template
+
 Create `.github/pull_request_template.md`
 
 ### Contributing Guidelines
+
 Create `CONTRIBUTING.md` with:
+
 - Code style guidelines
 - Commit message format
 - Review process
@@ -128,13 +141,16 @@ Add these badges to your README.md:
 ## Step 7: Project Management
 
 ### GitHub Projects
+
 1. Go to repository → Projects → New Project
 2. Create project: "Cloud Run Hackathon Development"
 3. Add columns: Backlog, In Progress, Review, Done
 4. Link issues and PRs to project
 
 ### Milestones
+
 Create milestones for:
+
 - MVP Release (Week 1)
 - Feature Complete (Week 2)
 - Final Submission (Week 3)
@@ -142,11 +158,14 @@ Create milestones for:
 ## Step 8: Team Collaboration
 
 ### Add Collaborators
+
 If working with a team:
+
 1. Settings → Manage access → Invite a collaborator
 2. Set appropriate permissions
 
 ### Code Review Settings
+
 1. Settings → Branches → Branch protection rules
 2. Require review from code owners
 3. Create `.github/CODEOWNERS` file
@@ -179,5 +198,6 @@ gh repo clone YOUR_USERNAME/cloud-run-hackathon
 ```
 
 ---
+
 **Repository URL**: `https://github.com/YOUR_USERNAME/cloud-run-hackathon`
 **Next**: Start implementing the MVP features from the roadmap!
