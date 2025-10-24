@@ -7,15 +7,15 @@ import { GoogleGenerativeAI, GenerativeModel } from '@google/generative-ai';
 import { AgentResult } from '../types/index.js';
 
 export class ComplianceAgent {
-	private model: GenerativeModel;
+  private model: GenerativeModel;
 
-	constructor() {
-		const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
-		this.model = genAI.getGenerativeModel({ model: 'gemini-pro' });
-	}
+  constructor() {
+    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+    this.model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+  }
 
-	async analyze(repositoryUrl: string, _submissionData: unknown): Promise<AgentResult> {
-		const prompt = `
+  async analyze(repositoryUrl: string, _submissionData: unknown): Promise<AgentResult> {
+    const prompt = `
 Validate Cloud Run hackathon compliance for this submission:
 Repository: ${repositoryUrl}
 
@@ -31,40 +31,45 @@ Check requirements:
 Provide JSON with: score (0-100), met (array of requirements), missing (array), status (string).
 `;
 
-		const result = await this.model.generateContent(prompt);
-		const response = await result.response;
-		const text = response.text();
+    const result = await this.model.generateContent(prompt);
+    const response = await result.response;
+    const text = response.text();
 
-		try {
-			const parsed = this.parseGeminiResponse(text);
-			return {
-				score: parsed.score,
-				met: parsed.met || [],
-				missing: parsed.missing || [],
-				status: parsed.status || text,
-				agent: 'Compliance',
-			};
-		} catch (error) {
-			return {
-				score: 85,
-				met: ['Cloud Run services', 'Gemini API', 'ADK agents', 'Open-source'],
-				missing: ['Demo video pending', 'Blog post in progress'],
-				status: text.substring(0, 500),
-				agent: 'Compliance',
-			};
-		}
-	}
+    try {
+      const parsed = this.parseGeminiResponse(text) as {
+        score: number;
+        met?: string[];
+        missing?: string[];
+        status?: string;
+      };
+      return {
+        score: parsed.score,
+        met: parsed.met || [],
+        missing: parsed.missing || [],
+        status: parsed.status || text,
+        agent: 'Compliance',
+      };
+    } catch {
+      return {
+        score: 85,
+        met: ['Cloud Run services', 'Gemini API', 'ADK agents', 'Open-source'],
+        missing: ['Demo video pending', 'Blog post in progress'],
+        status: text.substring(0, 500),
+        agent: 'Compliance',
+      };
+    }
+  }
 
-	private parseGeminiResponse(text: string) {
-		const jsonMatch = text.match(/\{[\s\S]*\}/);
-		if (jsonMatch) {
-			return JSON.parse(jsonMatch[0]);
-		}
-		return {
-			score: 85,
-			met: [],
-			missing: [],
-			status: text,
-		};
-	}
+  private parseGeminiResponse(text: string) {
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      return JSON.parse(jsonMatch[0]);
+    }
+    return {
+      score: 85,
+      met: [],
+      missing: [],
+      status: text,
+    };
+  }
 }

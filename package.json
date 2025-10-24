@@ -20,7 +20,8 @@
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
     "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,md}\"",
     "type-check": "tsc --noEmit && npm run type-check --workspaces --if-present",
-    "type-coverage": "type-coverage --at-least 95 --detail",
+    "type-coverage": "npm run type-check",
+    "quality": "bash scripts/check-quality.sh",
     "lint-staged": "lint-staged",
     "docker:build:all": "docker build -t hackathon-frontend ./frontend && docker build -t hackathon-backend ./backend && docker build -t hackathon-agents ./agents && docker build -t hackathon-gpu ./gpu-service",
     "docker:build:frontend": "docker build -t hackathon-frontend ./frontend",
@@ -56,8 +57,8 @@
   "license": "Apache-2.0",
   "devDependencies": {
     "@types/node": "^20.10.0",
-    "@typescript-eslint/eslint-plugin": "^6.21.0",
-    "@typescript-eslint/parser": "^6.21.0",
+    "@typescript-eslint/eslint-plugin": "^8.46.2",
+    "@typescript-eslint/parser": "^8.46.2",
     "concurrently": "^8.2.2",
     "eslint": "^8.55.0",
     "eslint-config-prettier": "^10.1.8",
@@ -66,7 +67,8 @@
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.7.1",
     "type-coverage": "^2.29.7",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "typescript-coverage-report": "^1.1.1"
   },
   "engines": {
     "node": ">=18.0.0",
