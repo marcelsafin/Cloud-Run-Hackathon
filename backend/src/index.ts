@@ -29,88 +29,97 @@ app.use(express.json());
 
 // Health check endpoint (required by Cloud Run)
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'healthy', service: 'api-gateway' });
+	res.status(200).json({ status: 'healthy', service: 'api-gateway' });
 });
 
 app.get('/healthz', (req, res) => {
-  res.status(200).json({ status: 'ok' });
+	res.status(200).json({ status: 'ok' });
 });
 
 // Root endpoint
 app.get('/', (req, res) => {
-  res.json({
-    message: 'AI Submission Analyzer - API Gateway',
-    version: '1.0.0',
-    endpoints: {
-      health: '/health',
-      healthz: '/healthz',
-    },
-  });
+	res.json({
+		message: 'AI Submission Analyzer - API Gateway',
+		version: '1.0.0',
+		endpoints: {
+			health: '/health',
+			healthz: '/healthz',
+		},
+	});
 });
 
 // API routes
 app.get('/api/status', (req, res) => {
-  res.json({
-    status: 'running',
-    timestamp: new Date().toISOString(),
-    services: {
-      frontend: 'connected',
-      agents: 'pending',
-      gpu: 'pending',
-    },
-  });
+	res.json({
+		status: 'running',
+		timestamp: new Date().toISOString(),
+		services: {
+			frontend: 'connected',
+			agents: 'pending',
+			gpu: 'pending',
+		},
+	});
 });
 
 // Analyze submission endpoint
 app.post('/api/analyze', async (req, res) => {
-  try {
-    const { repositoryUrl, submissionData } = req.body;
+	try {
+		const { repositoryUrl, submissionData } = req.body as {
+			repositoryUrl?: string;
+			submissionData?: unknown;
+		};
 
-    if (!repositoryUrl) {
-      return res.status(400).json({ error: 'repositoryUrl is required' });
-    }
+		if (!repositoryUrl) {
+			return res.status(400).json({ error: 'repositoryUrl is required' });
+		}
 
-    console.log(`📝 Analyzing submission: ${repositoryUrl}`);
+		// eslint-disable-next-line no-console
+		console.log(`📝 Analyzing submission: ${repositoryUrl}`);
 
-    // Forward to agents service
-    const agentsUrl = process.env.AGENTS_URL || 'http://localhost:8081';
-    const response = await fetch(`${agentsUrl}/api/analyze`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        repositoryUrl,
-        submissionData,
-      }),
-    });
+		// Forward to agents service
+		const agentsUrl = process.env.AGENTS_URL || 'http://localhost:8081';
+		const response = await fetch(`${agentsUrl}/api/analyze`, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify({
+				repositoryUrl,
+				submissionData,
+			}),
+		});
 
-    if (!response.ok) {
-      const error = await response.json();
-      return res.status(response.status).json(error);
-    }
+		if (!response.ok) {
+			const error = await response.json();
+			return res.status(response.status).json(error);
+		}
 
-    const result = await response.json();
-    console.log(`✅ Analysis complete for ${repositoryUrl}`);
+		const result = await response.json();
+		// eslint-disable-next-line no-console
+		console.log(`✅ Analysis complete for ${repositoryUrl}`);
 
-    res.json(result);
-  } catch (error) {
-    console.error('Analysis error:', error);
-    res.status(500).json({
-      error: 'Analysis failed',
-      message: error instanceof Error ? error.message : 'Unknown error',
-    });
-  }
+		res.json(result);
+	} catch (error) {
+		// eslint-disable-next-line no-console
+		console.error('Analysis error:', error);
+		res.status(500).json({
+			error: 'Analysis failed',
+			message: error instanceof Error ? error.message : 'Unknown error',
+		});
+	}
 });
 
 // Graceful shutdown handler (Cloud Run requirement)
 process.on('SIGTERM', () => {
-  console.log('SIGTERM signal received: closing HTTP server');
-  process.exit(0);
+	// eslint-disable-next-line no-console
+	console.log('SIGTERM signal received: closing HTTP server');
+	process.exit(0);
 });
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`🚀 Backend API Gateway running on port ${PORT}`);
-  console.log(`📊 Health check: http://localhost:${PORT}/health`);
+	// eslint-disable-next-line no-console
+	console.log(`🚀 Backend API Gateway running on port ${PORT}`);
+	// eslint-disable-next-line no-console
+	console.log(`📊 Health check: http://localhost:${PORT}/health`);
 });
