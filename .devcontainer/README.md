@@ -3,11 +3,13 @@
 ## Quick Start
 
 **GitHub Codespaces:**
+
 1. Click **Code** → **Codespaces** → **Create codespace**
 2. Wait 2-3 minutes for setup
 3. Run `npm run dev`
 
 **Local Dev Container:**
+
 1. Install Docker Desktop
 2. Install VS Code Dev Containers extension
 3. Press F1 → "Reopen in Container"

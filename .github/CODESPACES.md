@@ -29,6 +29,7 @@ gcloud run deploy hackathon-backend --source ./backend --region us-central1
 GitHub → Settings → Codespaces → Secrets
 
 Add:
+
 - `GEMINI_API_KEY`
 - `GOOGLE_CLOUD_PROJECT`
 

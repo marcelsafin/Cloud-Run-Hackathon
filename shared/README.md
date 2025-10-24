@@ -16,15 +16,16 @@ shared/
 
 ```typescript
 // In frontend or backend
-import { logger } from '../shared/utils/logger';
-import type { SubmissionData } from '../shared/types';
+import { logger } from "../shared/utils/logger";
+import type { SubmissionData } from "../shared/types";
 
-logger.info('Processing submission');
+logger.info("Processing submission");
 ```
 
 ## Types
 
 Common interfaces for:
+
 - Submission data
 - API responses
 - Agent messages
