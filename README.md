@@ -2,11 +2,14 @@
 
 > 🤖 AI-powered hackathon submission analysis using multi-agent systems on Google Cloud Run
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/marcelsafin/Cloud-Run-Hackathon?quickstart=1)
+
 ## 📋 Project Overview
 
 An intelligent microservices platform that analyzes hackathon submissions using AI agents powered by Google Gemini and Gemma models. Built with Next.js, Agent Development Kit (ADK), AI Studio, and deployed on Cloud Run with GPU acceleration for advanced ML inference.
 
 ### 🎯 Key Features
+
 - ✅ Multi-agent AI analysis system using Google's Agent Development Kit
 - ✅ AI Studio integration for code generation and report creation
 - ✅ GPU-accelerated inference with NVIDIA L4 on Cloud Run
@@ -45,6 +48,14 @@ An intelligent microservices platform that analyzes hackathon submissions using 
 ## 🚀 Quick Start
 
 ### Prerequisites
+
+**Option 1: GitHub Codespaces (Recommended) ⚡**
+- Click the badge above to launch a pre-configured dev environment
+- Everything is ready: Node.js, Docker, gcloud CLI, VS Code extensions
+- See [Codespaces Guide](.github/CODESPACES.md) for details
+
+**Option 2: Local Development**
+
 - [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (gcloud)
 - [Docker](https://docs.docker.com/get-docker/)
 - [Node.js 18+](https://nodejs.org/)
@@ -52,6 +63,7 @@ An intelligent microservices platform that analyzes hackathon submissions using 
 - Gemini API access enabled
 
 ### Local Development
+
 ```bash
 # Clone the repository
 git clone https://github.com/marcelsafin/Cloud-Run-Hackathon.git
@@ -77,6 +89,7 @@ docker run -p 8080:8080 --env-file .env hackathon-frontend
 ### Deploy to Cloud Run
 
 **Deploy Frontend Service:**
+
 ```bash
 # Authenticate with Google Cloud
 gcloud auth login
@@ -93,6 +106,7 @@ gcloud run deploy hackathon-frontend \
 ```
 
 **Deploy Backend API Service:**
+
 ```bash
 gcloud run deploy hackathon-backend \
   --source ./backend \
@@ -102,6 +116,7 @@ gcloud run deploy hackathon-backend \
 ```
 
 **Deploy GPU Inference Service:**
+
 ```bash
 gcloud run deploy hackathon-gpu-inference \
   --source ./gpu-service \
@@ -118,7 +133,7 @@ gcloud run deploy hackathon-gpu-inference \
 - **Platform**: Google Cloud Run (Services, Jobs, Worker Pools)
 - **Frontend**: Next.js 14, React 18, TypeScript, Tailwind CSS
 - **Backend**: Node.js, Express.js
-- **AI/ML**: 
+- **AI/ML**:
   - Google Gemini API (multi-modal AI)
   - Gemma models (open-source LLM)
   - Agent Development Kit (ADK) for multi-agent workflows
@@ -131,17 +146,20 @@ gcloud run deploy hackathon-gpu-inference \
 ## � Environment Variables
 
 **Required for all services:**
+
 ```bash
 PORT=8080                              # Provided by Cloud Run
 GOOGLE_CLOUD_PROJECT=your-project-id   # Your GCP project ID
 ```
 
 **Frontend Service:**
+
 ```bash
 NEXT_PUBLIC_API_URL=https://your-api-gateway-url
 ```
 
 **Backend Service:**
+
 ```bash
 AGENTS_SERVICE_URL=https://your-agents-service-url
 GPU_SERVICE_URL=https://your-gpu-service-url
@@ -149,12 +167,14 @@ GEMINI_API_KEY=your-gemini-api-key
 ```
 
 **AI Agent Service:**
+
 ```bash
 GEMINI_API_KEY=your-gemini-api-key
 GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
 ```
 
 **GPU Inference Service:**
+
 ```bash
 MODEL_PATH=/models/gemma-2b
 ```
@@ -224,11 +244,13 @@ This project is licensed under the **Apache License 2.0** - see the [LICENSE](LI
 ## 🏆 Hackathon Submission
 
 ### Categories Entered
+
 - 🤝 **AI Agents Category** (Primary)
-- 🤖 **AI Studio Category** 
+- 🤖 **AI Studio Category**
 - ⚡ **GPU Category**
 
 ### Demo & Resources
+
 - **Live Demo**: [https://your-app.run.app](https://your-app.run.app)
 - **Demo Video**: [YouTube link - 3 min walkthrough]
 - **AI Studio Prompts**: [Shared AI Studio app link]
@@ -238,6 +260,7 @@ This project is licensed under the **Apache License 2.0** - see the [LICENSE](LI
 ### Hackathon Criteria Coverage
 
 **Technical Implementation (40%)**
+
 - ✅ Multi-service Cloud Run deployment (Frontend, Backend, Agents, GPU)
 - ✅ Clean, documented code with TypeScript
 - ✅ Production-ready error handling and logging
@@ -245,24 +268,29 @@ This project is licensed under the **Apache License 2.0** - see the [LICENSE](LI
 - ✅ Health checks and monitoring
 
 **Demo & Presentation (40%)**
+
 - ✅ Clear problem statement: Automating hackathon submission analysis
 - ✅ 3-minute demo video showcasing all features
 - ✅ Complete architecture diagram and documentation
 - ✅ AI Studio prompts shared publicly
 
 **Innovation & Creativity (20%)**
+
 - ✅ Novel multi-agent approach using ADK
 - ✅ GPU-accelerated inference for faster analysis
 - ✅ Real-world problem: Helping judges evaluate submissions efficiently
 
 ### Bonus Points
+
 **Google Cloud Contributions:**
+
 - ✅ Gemini API for intelligent analysis
 - ✅ Gemma models on GPU for open-source LLM inference
 - ✅ Multiple Cloud Run services (frontend, backend, agents, GPU)
 - ✅ Firestore for data persistence
 
 **Developer Contributions:**
+
 - 📝 Blog post: [Link to dev.to/medium article] #CloudRunHackathon
 - 📱 Social media: [Twitter/LinkedIn post with #CloudRunHackathon]
 
