@@ -1,20 +1,60 @@
-[byterover-mcp]
+# AI Agents Architecture
 
-[byterover-mcp]
+Multi-agent system using Google's Agent Development Kit (ADK) and Gemini/Gemma models.
 
-You are given two tools from Byterover MCP server, including
-## 1. `byterover-store-knowledge`
-You `MUST` always use this tool when:
+## Agent Roles
 
-+ Learning new patterns, APIs, or architectural decisions from the codebase
-+ Encountering error solutions or debugging techniques
-+ Finding reusable code patterns or utility functions
-+ Completing any significant task or plan implementation
+### Orchestrator Agent
+Coordinates workflow, delegates tasks, aggregates results.
+- Tech: ADK + Gemini Pro
 
-## 2. `byterover-retrieve-knowledge`
-You `MUST` always use this tool when:
+### Code Analysis Agent
+Reviews code quality, best practices, performance.
+- Tech: Gemini Code API
 
-+ Starting any new task or implementation to gather relevant context
-+ Before making architectural decisions to understand existing patterns
-+ When debugging issues to check for previous solutions
-+ Working with unfamiliar parts of the codebase
+### Innovation Agent
+Evaluates uniqueness and creativity.
+- Tech: Gemini Pro + Vector search
+
+### Documentation Agent
+Reviews docs, diagrams, demo videos.
+- Tech: Gemini Vision (GPU-enabled)
+
+### Compliance Agent
+Validates Cloud Run best practices.
+- Tech: Custom rules + Gemini
+
+## Workflow
+
+```
+Orchestrator
+    ├─► Code Agent
+    ├─► Innovation Agent
+    ├─► Documentation Agent (GPU)
+    └─► Compliance Agent
+         └─► Report Generation
+```
+
+## Deployment
+
+Each agent = separate Cloud Run service:
+- `orchestrator-agent` - Coordinator
+- `code-agent` - Code analysis
+- `innovation-agent` - Creativity check
+- `docs-agent` - Visual analysis (GPU)
+- `compliance-agent` - Validation
+
+Communication via Pub/Sub.
+
+## GPU Usage
+
+Documentation Agent uses NVIDIA L4 (europe-west1) for:
+- Architecture diagrams
+- Demo videos
+- Visual content
+
+## Monitoring
+
+- Cloud Logging per agent
+- Distributed tracing
+- Metrics: response times, success rates, token usage

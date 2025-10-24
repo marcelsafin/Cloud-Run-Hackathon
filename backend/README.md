@@ -1,48 +1,58 @@
-# Backend Services
+# Backend Service
 
-This directory contains the backend services for the Cloud Run Hackathon project.
+Express.js API Gateway with TypeScript.
 
-## Technologies
-- Runtime: [Node.js, Python, Go, Java, etc.]
-- Framework: [Express, FastAPI, Gin, Spring Boot, etc.]
-- Database: Google Firestore / Cloud SQL
-- Messaging: Google Pub/Sub
+## Stack
 
-## Structure
-```
-backend/
-├── api/                # Main API service
-├── auth/               # Authentication service
-├── data-processor/     # Data processing service
-├── shared/            # Shared utilities
-└── docker/            # Service-specific Dockerfiles
-```
-
-## Services Architecture
-- **API Gateway**: Main entry point for frontend requests
-- **Auth Service**: User authentication and authorization
-- **Data Processor**: Background data processing tasks
-- **Notification Service**: Real-time notifications
+- Node.js + Express
+- TypeScript
+- CORS enabled
+- Health checks
 
 ## Development
+
 ```bash
 cd backend
 npm install
 npm run dev
 ```
 
-## Docker
+Access: `http://localhost:8080`
+
+## Endpoints
+
+- `GET /` - API info
+- `GET /health` - Health check
+- `GET /healthz` - Health check (Cloud Run)
+- `GET /api/status` - Service status
+
+## Build
+
 ```bash
-cd backend
+npm run build
+npm start
+```
+
+## Docker
+
+```bash
 docker build -t hackathon-backend .
 docker run -p 8080:8080 hackathon-backend
 ```
 
-## Cloud Run Deployment
-```bash
-# Deploy API service
-gcloud run deploy api-service --source ./backend/api
+## Deploy
 
-# Deploy auth service
-gcloud run deploy auth-service --source ./backend/auth
+```bash
+gcloud run deploy hackathon-backend \
+  --source . \
+  --region us-central1 \
+  --allow-unauthenticated
+```
+
+## Environment
+
+```bash
+PORT=8080
+GEMINI_API_KEY=your-key
+GOOGLE_CLOUD_PROJECT=your-project
 ```

@@ -1,42 +1,37 @@
-# Shared Utilities
+# Shared Code
 
-This directory contains shared code, types, and utilities used across multiple services.
-
-## Contents
-- **types/**: TypeScript type definitions
-- **utils/**: Common utility functions
-- **constants/**: Application constants
-- **config/**: Configuration schemas
-- **validators/**: Input validation schemas
+Shared types, utilities, and constants used across services.
 
 ## Structure
+
 ```
 shared/
 ├── types/
-│   ├── api.ts
-│   ├── user.ts
-│   └── events.ts
-├── utils/
-│   ├── logger.ts
-│   ├── validation.ts
-│   └── helpers.ts
-├── constants/
-│   ├── errors.ts
-│   └── status-codes.ts
-└── config/
-    ├── database.ts
-    └── cloud-run.ts
+│   └── index.ts      # TypeScript interfaces
+└── utils/
+    └── logger.ts     # Logging utility
 ```
 
 ## Usage
+
 ```typescript
-import { User } from '../shared/types/user';
+// In frontend or backend
 import { logger } from '../shared/utils/logger';
-import { STATUS_CODES } from '../shared/constants/status-codes';
+import type { SubmissionData } from '../shared/types';
+
+logger.info('Processing submission');
 ```
 
-## Publishing as Package
-For larger projects, consider publishing as an npm package:
-```bash
-npm publish @hackathon/shared
-```
+## Types
+
+Common interfaces for:
+- Submission data
+- API responses
+- Agent messages
+- Configuration
+
+## Utils
+
+- Logger with Cloud Logging format
+- Error handlers
+- Validation helpers

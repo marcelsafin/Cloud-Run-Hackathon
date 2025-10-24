@@ -1,114 +1,54 @@
-# 🚀 GitHub Codespaces Quick Start
+# GitHub Codespaces
 
-## Launch Codespace
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/marcelsafin/Cloud-Run-Hackathon?quickstart=1)
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/marcelsafin/Cloud-Run-Hackathon?quickstart=1)
+## Setup
 
-Click the badge above or:
-1. Go to [Cloud-Run-Hackathon](https://github.com/marcelsafin/Cloud-Run-Hackathon)
-2. Click **Code** → **Codespaces** → **Create codespace on main**
+1. Click badge above or **Code** → **Codespaces** → **Create**
+2. Wait 2-3 min for build
+3. Run `npm run dev`
+4. Access:
+   - Frontend: `localhost:3000`
+   - Backend: `localhost:8080`
 
-## What Happens Next?
-
-1. **Environment builds** (~2-3 min first time)
-   - Node.js 20 installed
-   - Docker configured
-   - Google Cloud CLI ready
-   - VS Code extensions loaded
-
-2. **Dependencies install** (automatic via `postCreateCommand`)
-   ```
-   npm install
-   ```
-
-3. **Start development** (manual)
-   ```bash
-   npm run dev
-   ```
-
-4. **Access services**
-   - Frontend: http://localhost:3000 (auto-forwarded)
-   - Backend: http://localhost:8080 (auto-forwarded)
-
-## Included Tools
+## Deploy
 
 ```bash
-# Check versions
-node --version      # v20.x
-npm --version       # v10.x
-gcloud --version    # Latest
-gh --version        # Latest
-docker --version    # Latest
-```
-
-## Deploy to Cloud Run
-
-```bash
-# 1. Authenticate
 gcloud auth login
-
-# 2. Set project
 gcloud config set project YOUR_PROJECT_ID
 
-# 3. Deploy frontend
-gcloud run deploy hackathon-frontend \
-  --source ./frontend \
-  --region us-central1
+# Frontend
+gcloud run deploy hackathon-frontend --source ./frontend --region us-central1
 
-# 4. Deploy backend
-gcloud run deploy hackathon-backend \
-  --source ./backend \
-  --region us-central1
+# Backend
+gcloud run deploy hackathon-backend --source ./backend --region us-central1
 ```
 
-## Tips for Codespaces
+## Secrets
 
-### 💰 Cost Management
-- **Free tier**: 60 hours/month
-- **Stop when idle**: Codespaces auto-stop after 30 min
-- **Manual stop**: Codespaces dashboard → Stop
+GitHub → Settings → Codespaces → Secrets
 
-### 🔐 Secrets
-Store sensitive data in Codespaces secrets:
-1. GitHub → Settings → Codespaces → Secrets
-2. Add: `GEMINI_API_KEY`, `GOOGLE_CLOUD_PROJECT`, etc.
-3. Access in code: `process.env.GEMINI_API_KEY`
+Add:
+- `GEMINI_API_KEY`
+- `GOOGLE_CLOUD_PROJECT`
 
-### 🎨 Customization
-Edit `.devcontainer/devcontainer.json` to:
-- Add VS Code extensions
-- Change Node version
-- Install additional tools
-- Configure settings
+Access: `process.env.GEMINI_API_KEY`
 
-### 📦 Pre-build
-Enable pre-builds for instant startup:
-1. Repo → Settings → Codespaces
-2. Enable "Prebuild configuration"
-3. Select branch: `main`
+## Tips
 
-## Troubleshooting
+- **Free**: 60 hours/month
+- **Auto-stop**: After 30 min idle
+- **Pre-builds**: Settings → Codespaces → Enable prebuild
 
-**Ports not visible?**
+## Fix Issues
+
 ```bash
-# Check if services are running
+# Ports not showing
 npm run dev
-```
 
-**Dependencies missing?**
-```bash
+# Missing deps
 npm install
-```
 
-**gcloud not authenticated?**
-```bash
+# Auth issues
 gcloud auth login --no-launch-browser
-# Follow the URL and paste the token
 ```
-
-## Resources
-
-- 📘 [Codespaces Docs](https://docs.github.com/en/codespaces)
-- ☁️ [Cloud Run Docs](https://cloud.google.com/run/docs)
-- 🤖 [Gemini API](https://ai.google.dev/docs)
-- 🛠️ [ADK Docs](https://developers.google.com/agent-developer-kit)

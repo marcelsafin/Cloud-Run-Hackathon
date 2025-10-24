@@ -1,42 +1,49 @@
 # Frontend Service
 
-This directory contains the frontend application for the Cloud Run Hackathon project.
+Next.js 14 frontend with React, TypeScript, and Tailwind CSS.
 
-## Technologies
-- Framework: [To be determined - React, Vue, Angular, etc.]
-- Build Tool: [Vite, Create React App, Next.js, etc.]
-- Styling: [Tailwind CSS, Styled Components, etc.]
+## Stack
 
-## Structure
-```
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── hooks/
-│   ├── utils/
-│   └── types/
-├── public/
-├── Dockerfile
-├── package.json
-└── README.md
-```
+- Next.js 14 (App Router)
+- React 18
+- TypeScript
+- Tailwind CSS
 
 ## Development
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-## Docker
+Access: `http://localhost:3000`
+
+## Build
+
 ```bash
-cd frontend
+npm run build
+npm start
+```
+
+## Docker
+
+```bash
 docker build -t hackathon-frontend .
 docker run -p 3000:3000 hackathon-frontend
 ```
 
-## Cloud Run Deployment
+## Deploy
+
 ```bash
-gcloud run deploy frontend-service --source ./frontend
+gcloud run deploy hackathon-frontend \
+  --source . \
+  --region us-central1 \
+  --allow-unauthenticated
+```
+
+## Environment
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8080
 ```
