@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-import type { Metadata } from 'next'
-import './globals.css'
+import type { Metadata } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: 'AI Submission Analyzer',
