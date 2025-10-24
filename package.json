@@ -6,17 +6,27 @@
   "workspaces": [
     "frontend",
     "backend",
+    "agents",
+    "gpu-service",
     "shared"
   ],
   "scripts": {
     "dev": "concurrently \"npm run dev --workspace=frontend\" \"npm run dev --workspace=backend\"",
+    "dev:all": "concurrently \"npm run dev --workspace=frontend\" \"npm run dev --workspace=backend\" \"npm run dev --workspace=agents\" \"npm run dev --workspace=gpu-service\"",
     "build": "npm run build --workspaces",
     "test": "npm run test --workspaces",
     "lint": "npm run lint --workspaces",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
-    "docker:build": "docker-compose build",
-    "docker:up": "docker-compose up",
-    "gcloud:deploy": "gcloud run deploy --source .",
+    "docker:build:all": "docker build -t hackathon-frontend ./frontend && docker build -t hackathon-backend ./backend && docker build -t hackathon-agents ./agents && docker build -t hackathon-gpu ./gpu-service",
+    "docker:build:frontend": "docker build -t hackathon-frontend ./frontend",
+    "docker:build:backend": "docker build -t hackathon-backend ./backend",
+    "docker:build:agents": "docker build -t hackathon-agents ./agents",
+    "docker:build:gpu": "docker build -t hackathon-gpu ./gpu-service",
+    "gcloud:deploy:all": "npm run gcloud:deploy:frontend && npm run gcloud:deploy:backend && npm run gcloud:deploy:agents && npm run gcloud:deploy:gpu",
+    "gcloud:deploy:frontend": "gcloud run services replace frontend/service.yaml",
+    "gcloud:deploy:backend": "gcloud run services replace backend/service.yaml",
+    "gcloud:deploy:agents": "gcloud run services replace agents/service.yaml",
+    "gcloud:deploy:gpu": "gcloud run services replace gpu-service/service.yaml",
     "prepare": "husky install"
   },
   "keywords": [
