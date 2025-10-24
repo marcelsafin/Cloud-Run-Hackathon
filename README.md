@@ -50,6 +50,7 @@ An intelligent microservices platform that analyzes hackathon submissions using 
 ### Prerequisites
 
 **Option 1: GitHub Codespaces (Recommended) ⚡**
+
 - Click the badge above to launch a pre-configured dev environment
 - Everything is ready: Node.js, Docker, gcloud CLI, VS Code extensions
 - See [Codespaces Guide](.github/CODESPACES.md) for details

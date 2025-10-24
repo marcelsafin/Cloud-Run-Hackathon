@@ -1,13 +1,13 @@
 # Frontend Service
 
-Next.js 14 frontend with React, TypeScript, and Tailwind CSS.
+Next.js 14 frontend with React, TypeScript, and Tailwind CSS v4.
 
 ## Stack
 
 - Next.js 14 (App Router)
 - React 18
 - TypeScript
-- Tailwind CSS
+- Tailwind CSS v4 (CSS-first configuration)
 
 ## Development
 

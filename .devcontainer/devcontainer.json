@@ -1,7 +1,7 @@
 {
   "name": "Cloud Run Hackathon - AI Submission Analyzer",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bullseye",
-  
+
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},
@@ -30,9 +30,14 @@
           "source.fixAll.eslint": "explicit"
         },
         "typescript.tsdk": "node_modules/typescript/lib",
+        "css.validate": true,
+        "css.lint.unknownAtRules": "ignore",
         "tailwindCSS.experimental.classRegex": [
           ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
-        ]
+        ],
+        "files.associations": {
+          "*.css": "tailwindcss"
+        }
       }
     }
   },
@@ -50,11 +55,7 @@
   },
 
   "postCreateCommand": "npm install",
-  "postStartCommand": "echo '🚀 Cloud Run Hackathon Dev Environment Ready!' && echo '📦 Run: npm run dev' && echo '🎨 Frontend: http://localhost:3000' && echo '🔧 Backend: http://localhost:8080'",
+  "postStartCommand": "echo '🚀 Cloud Run Hackathon - AI Submission Analyzer' && echo '📦 Run: npm run dev' && echo '🎨 Frontend: http://localhost:3000' && echo '🔧 Backend: http://localhost:8080'",
 
-  "remoteUser": "node",
-  
-  "mounts": [
-    "source=${localEnv:HOME}/.config/gcloud,target=/home/node/.config/gcloud,type=bind,consistency=cached"
-  ]
+  "remoteUser": "node"
 }
