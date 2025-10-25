@@ -17,6 +17,8 @@ interface SubmissionFormData {
   demoVideoUrl?: string;
 }
 
+const MAX_DESCRIPTION_LENGTH = 500;
+
 interface AnalysisResult {
   score: {
     total: number;
@@ -275,7 +277,7 @@ export default function SubmissionForm() {
               <p className="mt-1 text-sm text-red-600">{validationErrors.description}</p>
             )}
             <p className="mt-1 text-xs text-gray-500">
-              {formData.description.length}/500 characters
+              {formData.description.length}/{MAX_DESCRIPTION_LENGTH} characters
             </p>
           </div>
 
