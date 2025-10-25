@@ -13,8 +13,28 @@ import { CodeAnalysisAgent } from './agents/code-analysis';
 import { InnovationAgent } from './agents/innovation';
 import { DocumentationAgent } from './agents/documentation';
 import { ComplianceAgent } from './agents/compliance';
+import { AgentResult } from './types/index.js';
 
 dotenv.config();
+
+// Timeout wrapper for agent execution (max 30 seconds per agent)
+const AGENT_TIMEOUT_MS = 30000;
+
+async function withTimeout<T>(
+	promise: Promise<T>,
+	timeoutMs: number,
+	agentName: string
+): Promise<T> {
+	return Promise.race([
+		promise,
+		new Promise<T>((_, reject) =>
+			setTimeout(
+				() => reject(new Error(`${agentName} timed out after ${timeoutMs}ms`)),
+				timeoutMs
+			)
+		),
+	]);
+}
 
 const app = express();
 const PORT = process.env.PORT || 8081;
@@ -57,13 +77,51 @@ app.post(
 			const docsAgent = new DocumentationAgent();
 			const complianceAgent = new ComplianceAgent();
 
-			// Parallel agent execution
-			const [codeResult, innovationResult, docsResult, complianceResult] = await Promise.all([
-				codeAgent.analyze(repositoryUrl, submissionData),
-				innovationAgent.analyze(repositoryUrl, submissionData),
-				docsAgent.analyze(repositoryUrl, submissionData),
-				complianceAgent.analyze(repositoryUrl, submissionData),
+			// Parallel agent execution with timeout handling
+			const results = await Promise.allSettled([
+				withTimeout(
+					codeAgent.analyze(repositoryUrl, submissionData),
+					AGENT_TIMEOUT_MS,
+					'CodeAnalysisAgent'
+				),
+				withTimeout(
+					innovationAgent.analyze(repositoryUrl, submissionData),
+					AGENT_TIMEOUT_MS,
+					'InnovationAgent'
+				),
+				withTimeout(
+					docsAgent.analyze(repositoryUrl, submissionData),
+					AGENT_TIMEOUT_MS,
+					'DocumentationAgent'
+				),
+				withTimeout(
+					complianceAgent.analyze(repositoryUrl, submissionData),
+					AGENT_TIMEOUT_MS,
+					'ComplianceAgent'
+				),
 			]);
+
+			// Extract results and handle failures gracefully
+			const codeResult = results[0].status === 'fulfilled' 
+				? results[0].value 
+				: createFallbackResult('CodeAnalysis', results[0].reason);
+			const innovationResult = results[1].status === 'fulfilled'
+				? results[1].value
+				: createFallbackResult('Innovation', results[1].reason);
+			const docsResult = results[2].status === 'fulfilled'
+				? results[2].value
+				: createFallbackResult('Documentation', results[2].reason);
+			const complianceResult = results[3].status === 'fulfilled'
+				? results[3].value
+				: createFallbackResult('Compliance', results[3].reason);
+
+			// Log any failures
+			results.forEach((result, index) => {
+				if (result.status === 'rejected') {
+					const agentNames = ['CodeAnalysis', 'Innovation', 'Documentation', 'Compliance'];
+					logger.error(`${agentNames[index]} failed:`, result.reason);
+				}
+			});
 
 			// Aggregate results
 			const finalScore = calculateFinalScore({
@@ -124,6 +182,17 @@ function calculateFinalScore(results: {
 			documentation: results.documentation.score,
 			compliance: results.compliance.score,
 		},
+	};
+}
+
+// Create fallback result for failed agents
+function createFallbackResult(agentName: string, error: Error): AgentResult {
+	return {
+		score: 0,
+		agent: agentName,
+		details: `Agent failed: ${error.message}`,
+		improvements: ['Agent execution failed - please retry'],
+		strengths: [],
 	};
 }
 
