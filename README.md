@@ -292,8 +292,24 @@ This project is licensed under the **Apache License 2.0** - see the [LICENSE](LI
 
 **Developer Contributions:**
 
-- 📝 Blog post: [Link to dev.to/medium article] #CloudRunHackathon
-- 📱 Social media: [Twitter/LinkedIn post with #CloudRunHackathon]
+<!-- AGENT 5 START: Bonus Content -->
+#### 📝 Bonus Content
+
+**Blog Post:**
+- 📖 Read the full story: [Building a Multi-Agent AI Hackathon Analyzer](docs/blog-post.md)
+- Platform: Dev.to / Medium
+- Hashtag: #CloudRunHackathon
+
+**Social Media:**
+- 🐦 X/Twitter: [View post template](docs/social-media.md#x-twitter-post)
+- 💼 LinkedIn: [View post template](docs/social-media.md#linkedin-post)
+- 📸 Screenshots: [Visual assets](docs/screenshots/)
+
+**Additional Resources:**
+- 🎬 YouTube Description: [Video template](docs/social-media.md#youtube-video-description-for-demo-video)
+- 🧵 Twitter Thread: [Extended thread](docs/social-media.md#thread-version-xtwitter-extended)
+- 📱 Instagram: [Post caption](docs/social-media.md#instagram-caption-optional)
+<!-- AGENT 5 END: Bonus Content -->
 
 ## 🤝 Contributing
 
