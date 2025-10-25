@@ -1,5 +1,8 @@
+# Copyright 2025 Marcel Safin
+# SPDX-License-Identifier: Apache-2.0
+
 # Cloud Run Hackathon - CI/CD Pipeline
-# This workflow will be updated as the project develops
+# Automated deployment workflow for all microservices
 name: CI/CD Pipeline
 
 on:
@@ -7,6 +10,7 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main]
+  workflow_dispatch: # Allow manual triggers
 
 jobs:
   # Validate project structure and run basic checks
@@ -22,39 +26,215 @@ jobs:
           echo "✅ Validating project structure..."
           echo "📁 Frontend directory exists: $(test -d frontend && echo "Yes" || echo "No")"
           echo "📁 Backend directory exists: $(test -d backend && echo "Yes" || echo "No")"
+          echo "📁 Agents directory exists: $(test -d agents && echo "Yes" || echo "No")"
+          echo "📁 GPU Service directory exists: $(test -d gpu-service && echo "Yes" || echo "No")"
           echo "📁 Docs directory exists: $(test -d docs && echo "Yes" || echo "No")"
           echo "📄 README.md exists: $(test -f README.md && echo "Yes" || echo "No")"
           echo "📄 LICENSE exists: $(test -f LICENSE && echo "Yes" || echo "No")"
           echo "✅ Project structure validation complete!"
 
-      - name: Check for TODO items
+      - name: Check Dockerfiles
         run: |
-          echo "🔍 Checking for development TODOs..."
-          grep -r "TODO\|FIXME\|HACK" --include="*.md" . || echo "No TODOs found in markdown files"
-          echo "✅ TODO check complete!"
+          echo "🐳 Checking Dockerfiles..."
+          echo "Frontend: $(test -f frontend/Dockerfile && echo "✅ Ready" || echo "❌ Missing")"
+          echo "Backend:  $(test -f backend/Dockerfile && echo "✅ Ready" || echo "❌ Missing")"
+          echo "Agents:   $(test -f agents/Dockerfile && echo "✅ Ready" || echo "❌ Missing")"
+          echo "GPU:      $(test -f gpu-service/Dockerfile && echo "✅ Ready" || echo "❌ Missing")"
 
-  # Future deployment job (disabled until services are ready)
-  prepare-deploy:
-    name: Prepare Deployment
+      - name: Check deployment files
+        run: |
+          echo "📋 Checking deployment files..."
+          echo "Deploy script:     $(test -f scripts/deploy-all.sh && echo "✅ Ready" || echo "❌ Missing")"
+          echo "Deploy docs:       $(test -f docs/deployment-guide.md && echo "✅ Ready" || echo "❌ Missing")"
+          echo "Cloud Build:       $(test -f cloudbuild.yaml && echo "✅ Ready" || echo "❌ Missing")"
+
+  # Build Docker images for validation (no push)
+  build:
+    name: Build Docker Images
     needs: validate
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'pull_request'
+    
+    strategy:
+      matrix:
+        service: [frontend, backend, agents, gpu-service]
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      
+      - name: Build ${{ matrix.service }}
+        uses: docker/build-push-action@v5
+        with:
+          context: ./${{ matrix.service }}
+          push: false
+          tags: hackathon-${{ matrix.service }}:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
+  # Deploy to Google Cloud Run (main branch only)
+  deploy:
+    name: Deploy to Cloud Run
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    
+    permissions:
+      contents: read
+      id-token: write
+    
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deployment readiness check
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Configure Docker for GCR
         run: |
-          echo "🚀 Checking deployment readiness..."
-          echo "📦 Frontend Dockerfile: $(test -f frontend/Dockerfile && echo "Ready" || echo "Not ready")"
-          echo "📦 Backend Dockerfile: $(test -f backend/Dockerfile && echo "Ready" || echo "Not ready")"
-          echo "⚙️  Cloud Build config: $(test -f cloudbuild.yaml && echo "Ready" || echo "Not ready")"
+          gcloud auth configure-docker
+
+      - name: Deploy Frontend
+        run: |
+          echo "🚀 Deploying Frontend..."
+          gcloud run deploy hackathon-frontend \
+            --source ./frontend \
+            --region europe-west1 \
+            --platform managed \
+            --allow-unauthenticated \
+            --memory 512Mi \
+            --cpu 1 \
+            --min-instances 0 \
+            --max-instances 10 \
+            --port 8080 \
+            --timeout 300 \
+            --project ${{ secrets.GCP_PROJECT_ID }} \
+            --quiet
+
+      - name: Deploy Backend
+        run: |
+          echo "🚀 Deploying Backend..."
+          gcloud run deploy hackathon-backend \
+            --source ./backend \
+            --region europe-west1 \
+            --platform managed \
+            --allow-unauthenticated \
+            --memory 1Gi \
+            --cpu 2 \
+            --min-instances 1 \
+            --max-instances 20 \
+            --port 8080 \
+            --timeout 300 \
+            --project ${{ secrets.GCP_PROJECT_ID }} \
+            --quiet
+
+      - name: Deploy Agents Service
+        run: |
+          echo "🚀 Deploying Agents Service..."
+          gcloud run deploy hackathon-agents \
+            --source ./agents \
+            --region europe-west1 \
+            --platform managed \
+            --allow-unauthenticated \
+            --memory 2Gi \
+            --cpu 2 \
+            --min-instances 1 \
+            --max-instances 15 \
+            --port 8081 \
+            --timeout 600 \
+            --project ${{ secrets.GCP_PROJECT_ID }} \
+            --quiet
+
+      - name: Deploy GPU Service
+        run: |
+          echo "🚀 Deploying GPU Service..."
+          gcloud run deploy hackathon-gpu-service \
+            --source ./gpu-service \
+            --region europe-west1 \
+            --platform managed \
+            --allow-unauthenticated \
+            --gpu 1 \
+            --gpu-type nvidia-l4 \
+            --memory 4Gi \
+            --cpu 4 \
+            --min-instances 0 \
+            --max-instances 5 \
+            --port 8082 \
+            --timeout 900 \
+            --project ${{ secrets.GCP_PROJECT_ID }} \
+            --quiet
+
+      - name: Get Service URLs
+        id: urls
+        run: |
+          echo "📋 Retrieving service URLs..."
+          FRONTEND_URL=$(gcloud run services describe hackathon-frontend --region europe-west1 --project ${{ secrets.GCP_PROJECT_ID }} --format="value(status.url)")
+          BACKEND_URL=$(gcloud run services describe hackathon-backend --region europe-west1 --project ${{ secrets.GCP_PROJECT_ID }} --format="value(status.url)")
+          AGENTS_URL=$(gcloud run services describe hackathon-agents --region europe-west1 --project ${{ secrets.GCP_PROJECT_ID }} --format="value(status.url)")
+          GPU_URL=$(gcloud run services describe hackathon-gpu-service --region europe-west1 --project ${{ secrets.GCP_PROJECT_ID }} --format="value(status.url)")
+          
+          echo "frontend_url=$FRONTEND_URL" >> $GITHUB_OUTPUT
+          echo "backend_url=$BACKEND_URL" >> $GITHUB_OUTPUT
+          echo "agents_url=$AGENTS_URL" >> $GITHUB_OUTPUT
+          echo "gpu_url=$GPU_URL" >> $GITHUB_OUTPUT
+          
+          echo "✅ Deployment complete!"
+          echo "Frontend:     $FRONTEND_URL"
+          echo "Backend:      $BACKEND_URL"
+          echo "Agents:       $AGENTS_URL"
+          echo "GPU Service:  $GPU_URL"
+
+      - name: Update Environment Variables
+        run: |
+          echo "🔧 Updating service environment variables..."
+          
+          # Update Frontend with backend and agents URLs
+          gcloud run services update hackathon-frontend \
+            --region europe-west1 \
+            --update-env-vars BACKEND_URL=${{ steps.urls.outputs.backend_url }},AGENTS_URL=${{ steps.urls.outputs.agents_url }} \
+            --project ${{ secrets.GCP_PROJECT_ID }} \
+            --quiet
+          
+          # Update Backend with agents and GPU URLs
+          gcloud run services update hackathon-backend \
+            --region europe-west1 \
+            --update-env-vars AGENTS_URL=${{ steps.urls.outputs.agents_url }},GPU_URL=${{ steps.urls.outputs.gpu_url }} \
+            --project ${{ secrets.GCP_PROJECT_ID }} \
+            --quiet
+          
+          # Update Agents with GPU URL
+          gcloud run services update hackathon-agents \
+            --region europe-west1 \
+            --update-env-vars GPU_URL=${{ steps.urls.outputs.gpu_url }} \
+            --project ${{ secrets.GCP_PROJECT_ID }} \
+            --quiet
+          
+          echo "✅ Environment variables updated!"
+
+      - name: Deployment Summary
+        run: |
+          echo "=================================================="
+          echo "🎉 DEPLOYMENT SUCCESSFUL"
+          echo "=================================================="
           echo ""
-          echo "🔧 To enable deployment:"
-          echo "1. Add GCP_PROJECT_ID to repository secrets"
-          echo "2. Add GCP_SA_KEY to repository secrets"
-          echo "3. Create Dockerfile in frontend/ and backend/"
-          echo "4. Implement service applications"
+          echo "📋 Service URLs:"
+          echo "  Frontend:     ${{ steps.urls.outputs.frontend_url }}"
+          echo "  Backend:      ${{ steps.urls.outputs.backend_url }}"
+          echo "  Agents:       ${{ steps.urls.outputs.agents_url }}"
+          echo "  GPU Service:  ${{ steps.urls.outputs.gpu_url }}"
           echo ""
-          echo "✅ Deployment preparation complete!"
+          echo "📝 Next Steps:"
+          echo "  1. Configure secrets (GEMINI_API_KEY, AI_STUDIO_API_KEY)"
+          echo "  2. Test health endpoints"
+          echo "  3. Monitor logs in Cloud Console"
+          echo ""
