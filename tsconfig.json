@@ -11,7 +11,13 @@
     "moduleResolution": "bundler",
     "noEmit": true
   },
-  "include": [],
+  "include": [
+    "backend/src/**/*.ts",
+    "agents/src/**/*.ts",
+    "gpu-service/src/**/*.ts",
+    "shared/**/*.ts"
+  ],
+  "exclude": ["**/node_modules/**", "**/dist/**", "**/.next/**"],
   "references": [
     { "path": "./frontend" },
     { "path": "./backend" },
