@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <style>
+      .service-box { fill: #4285f4; stroke: #1a73e8; stroke-width: 2; }
+      .frontend { fill: #e8f0fe; stroke: #4285f4; stroke-width: 2; }
+      .backend { fill: #fef7e0; stroke: #f9ab00; stroke-width: 2; }
+      .agents { fill: #e6f4ea; stroke: #34a853; stroke-width: 2; }
+      .gpu { fill: #fce8e6; stroke: #ea4335; stroke-width: 2; }
+      .external { fill: #f1f3f4; stroke: #5f6368; stroke-width: 2; stroke-dasharray: 5,5; }
+      .text { font-family: 'Google Sans', Arial, sans-serif; font-size: 14px; fill: #202124; }
+      .text-small { font-family: 'Google Sans', Arial, sans-serif; font-size: 11px; fill: #5f6368; }
+      .text-title { font-family: 'Google Sans', Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #202124; }
+      .arrow { stroke: #5f6368; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-primary { stroke: #1a73e8; stroke-width: 3; fill: none; marker-end: url(#arrowhead-primary); }
+      .region-label { font-family: 'Google Sans', Arial, sans-serif; font-size: 10px; fill: #ffffff; }
+      .region-bg { fill: #1a73e8; opacity: 0.8; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#5f6368" />
+    </marker>
+    <marker id="arrowhead-primary" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#1a73e8" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="600" y="30" text-anchor="middle" class="text-title">Cloud Run Hackathon - AI Submission Analyzer Architecture</text>
+  
+  <!-- Region Label -->
+  <rect x="20" y="50" width="120" height="20" rx="10" class="region-bg"/>
+  <text x="80" y="64" text-anchor="middle" class="region-label">europe-west1</text>
+
+  <!-- User -->
+  <circle cx="100" cy="120" r="30" fill="#fbbc04" stroke="#f9ab00" stroke-width="2"/>
+  <text x="100" y="125" text-anchor="middle" class="text">👤 User</text>
+
+  <!-- Frontend Service -->
+  <rect x="250" y="80" width="180" height="100" rx="8" class="frontend"/>
+  <text x="340" y="110" text-anchor="middle" class="text-title">Frontend</text>
+  <text x="340" y="130" text-anchor="middle" class="text">Next.js 14</text>
+  <text x="340" y="145" text-anchor="middle" class="text-small">TypeScript + React</text>
+  <text x="340" y="160" text-anchor="middle" class="text-small">Tailwind CSS</text>
+  <rect x="260" y="165" width="160" height="10" rx="5" fill="#4285f4" opacity="0.3"/>
+  <text x="340" y="172" text-anchor="middle" class="text-small" fill="#1a73e8">Cloud Run Container</text>
+
+  <!-- Backend Service -->
+  <rect x="250" y="250" width="180" height="100" rx="8" class="backend"/>
+  <text x="340" y="280" text-anchor="middle" class="text-title">API Gateway</text>
+  <text x="340" y="300" text-anchor="middle" class="text">Express.js</text>
+  <text x="340" y="315" text-anchor="middle" class="text-small">Node.js 20</text>
+  <text x="340" y="330" text-anchor="middle" class="text-small">Request Router</text>
+  <rect x="260" y="335" width="160" height="10" rx="5" fill="#f9ab00" opacity="0.3"/>
+  <text x="340" y="342" text-anchor="middle" class="text-small" fill="#e37400">Cloud Run Container</text>
+
+  <!-- Agents Service -->
+  <rect x="550" y="80" width="180" height="120" rx="8" class="agents"/>
+  <text x="640" y="110" text-anchor="middle" class="text-title">AI Agents</text>
+  <text x="640" y="130" text-anchor="middle" class="text">ADK + Gemini Pro</text>
+  <text x="640" y="145" text-anchor="middle" class="text-small">Multi-Agent Workflow:</text>
+  <text x="640" y="160" text-anchor="middle" class="text-small">• Code Analysis</text>
+  <text x="640" y="172" text-anchor="middle" class="text-small">• Innovation Check</text>
+  <text x="640" y="184" text-anchor="middle" class="text-small">• Documentation Review</text>
+  <rect x="560" y="185" width="160" height="10" rx="5" fill="#34a853" opacity="0.3"/>
+  <text x="640" y="192" text-anchor="middle" class="text-small" fill="#188038">Cloud Run Container</text>
+
+  <!-- GPU Service -->
+  <rect x="550" y="250" width="180" height="120" rx="8" class="gpu"/>
+  <text x="640" y="280" text-anchor="middle" class="text-title">GPU Inference</text>
+  <text x="640" y="300" text-anchor="middle" class="text">Gemma Model</text>
+  <text x="640" y="315" text-anchor="middle" class="text-small">NVIDIA L4 GPU</text>
+  <text x="640" y="330" text-anchor="middle" class="text-small">Advanced ML Processing</text>
+  <text x="640" y="345" text-anchor="middle" class="text-small">Visual Analysis</text>
+  <rect x="560" y="355" width="160" height="10" rx="5" fill="#ea4335" opacity="0.3"/>
+  <text x="640" y="362" text-anchor="middle" class="text-small" fill="#c5221f">Cloud Run + GPU</text>
+
+  <!-- Firestore -->
+  <rect x="850" y="130" width="150" height="80" rx="8" class="external"/>
+  <text x="925" y="160" text-anchor="middle" class="text-title">Firestore</text>
+  <text x="925" y="180" text-anchor="middle" class="text-small">NoSQL Database</text>
+  <text x="925" y="195" text-anchor="middle" class="text-small">Submission Storage</text>
+
+  <!-- Gemini API -->
+  <rect x="850" y="250" width="150" height="80" rx="8" class="external"/>
+  <text x="925" y="280" text-anchor="middle" class="text-title">Gemini API</text>
+  <text x="925" y="300" text-anchor="middle" class="text-small">Google AI Platform</text>
+  <text x="925" y="315" text-anchor="middle" class="text-small">Multi-modal Analysis</text>
+
+  <!-- AI Studio -->
+  <rect x="850" y="370" width="150" height="80" rx="8" class="external"/>
+  <text x="925" y="400" text-anchor="middle" class="text-title">AI Studio</text>
+  <text x="925" y="420" text-anchor="middle" class="text-small">Code Generation</text>
+  <text x="925" y="435" text-anchor="middle" class="text-small">Report Creation</text>
+
+  <!-- Arrows - Primary Data Flow -->
+  <path d="M 130,120 L 250,120" class="arrow-primary"/>
+  <text x="190" y="110" text-anchor="middle" class="text-small" fill="#1a73e8">1. Submit</text>
+
+  <path d="M 340,180 L 340,250" class="arrow-primary"/>
+  <text x="360" y="220" text-anchor="middle" class="text-small" fill="#1a73e8">2. Request</text>
+
+  <path d="M 430,285 L 550,140" class="arrow-primary"/>
+  <text x="500" y="200" text-anchor="middle" class="text-small" fill="#1a73e8">3. Analyze</text>
+
+  <path d="M 430,305 L 550,310" class="arrow-primary"/>
+  <text x="490" y="295" text-anchor="middle" class="text-small" fill="#1a73e8">4. Inference</text>
+
+  <!-- Return path -->
+  <path d="M 640,200 L 640,230 L 340,230 L 340,180" class="arrow" stroke-dasharray="5,5"/>
+  <text x="480" y="220" text-anchor="middle" class="text-small">5. Results</text>
+
+  <!-- Service to External Arrows -->
+  <path d="M 730,140 L 850,170" class="arrow"/>
+  <text x="790" y="150" text-anchor="middle" class="text-small">Store</text>
+
+  <path d="M 730,160 L 850,290" class="arrow"/>
+  <text x="790" y="230" text-anchor="middle" class="text-small">API Calls</text>
+
+  <path d="M 730,310 L 850,290" class="arrow"/>
+
+  <path d="M 640,370 L 850,410" class="arrow"/>
+  <text x="745" y="385" text-anchor="middle" class="text-small">Code Gen</text>
+
+  <!-- Legend -->
+  <g transform="translate(50, 480)">
+    <text x="0" y="0" class="text-title">Data Flow Legend:</text>
+    
+    <rect x="0" y="15" width="30" height="20" rx="4" class="frontend"/>
+    <text x="40" y="30" class="text-small">Frontend Service (Next.js)</text>
+    
+    <rect x="0" y="45" width="30" height="20" rx="4" class="backend"/>
+    <text x="40" y="60" class="text-small">Backend Service (Express)</text>
+    
+    <rect x="0" y="75" width="30" height="20" rx="4" class="agents"/>
+    <text x="40" y="90" class="text-small">AI Agents (ADK + Gemini)</text>
+    
+    <rect x="0" y="105" width="30" height="20" rx="4" class="gpu"/>
+    <text x="40" y="120" class="text-small">GPU Service (Gemma + L4)</text>
+    
+    <rect x="0" y="135" width="30" height="20" rx="4" class="external"/>
+    <text x="40" y="150" class="text-small">External Google Cloud Services</text>
+    
+    <line x1="0" y1="175" x2="30" y2="175" class="arrow-primary"/>
+    <text x="40" y="180" class="text-small">Primary Data Flow</text>
+    
+    <line x1="0" y1="195" x2="30" y2="195" class="arrow" stroke-dasharray="5,5"/>
+    <text x="40" y="200" class="text-small">Response/Return Path</text>
+  </g>
+
+  <!-- Key Features Box -->
+  <g transform="translate(550, 480)">
+    <rect x="0" y="0" width="400" height="180" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="2"/>
+    <text x="200" y="25" text-anchor="middle" class="text-title" fill="#1a73e8">Key Architecture Features</text>
+    
+    <text x="20" y="50" class="text-small">✅ Serverless Microservices - 4 independent Cloud Run containers</text>
+    <text x="20" y="70" class="text-small">✅ Auto-Scaling - 0 to 100 instances based on demand</text>
+    <text x="20" y="90" class="text-small">✅ GPU Acceleration - NVIDIA L4 for ML inference (europe-west1)</text>
+    <text x="20" y="110" class="text-small">✅ Multi-Agent AI - ADK orchestrating specialized Gemini agents</text>
+    <text x="20" y="130" class="text-small">✅ Real-time Analysis - Sub-second response for submissions</text>
+    <text x="20" y="150" class="text-small">✅ Stateless Design - No local storage, fully cloud-native</text>
+    <text x="20" y="170" class="text-small">✅ Health Monitoring - /health endpoints on all services</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="770" text-anchor="middle" class="text-small" fill="#5f6368">Built for Google Cloud Run Hackathon 2025 | All services deployed in europe-west1 region</text>
+</svg>
