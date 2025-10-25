@@ -9,7 +9,11 @@ import { AgentResult } from '../types/index.js';
 export class InnovationAgent {
   private model: GenerativeModel;
   constructor() {
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      throw new Error('GEMINI_API_KEY environment variable is required');
+    }
+    const genAI = new GoogleGenerativeAI(apiKey);
     this.model = genAI.getGenerativeModel({ model: 'gemini-pro' });
   }
 

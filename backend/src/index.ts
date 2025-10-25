@@ -23,9 +23,40 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 8080;
 
+// Retry configuration
+const MAX_RETRIES = 3;
+const RETRY_DELAY_MS = 1000;
+
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Retry helper with exponential backoff
+async function fetchWithRetry(
+	url: string,
+	options: RequestInit,
+	retries = MAX_RETRIES
+): Promise<globalThis.Response> {
+	try {
+		const response = await fetch(url, options);
+		if (!response.ok && retries > 0 && response.status >= 500) {
+			// Retry on 5xx errors
+			// eslint-disable-next-line no-console
+			console.warn(`Request failed with ${response.status}, retrying... (${retries} left)`);
+			await new Promise(resolve => setTimeout(resolve, RETRY_DELAY_MS * (MAX_RETRIES - retries + 1)));
+			return fetchWithRetry(url, options, retries - 1);
+		}
+		return response;
+	} catch (error) {
+		if (retries > 0) {
+			// eslint-disable-next-line no-console
+			console.warn(`Request error: ${error}, retrying... (${retries} left)`);
+			await new Promise(resolve => setTimeout(resolve, RETRY_DELAY_MS * (MAX_RETRIES - retries + 1)));
+			return fetchWithRetry(url, options, retries - 1);
+		}
+		throw error;
+	}
+}
 
 // Health check endpoint (required by Cloud Run)
 app.get('/health', (req: Request, res: Response): void => {
@@ -82,7 +113,10 @@ app.post(
 
 			// Forward to agents service
 			const agentsUrl = process.env.AGENTS_URL || 'http://localhost:8081';
-			const response = await fetch(`${agentsUrl}/api/analyze`, {
+			// eslint-disable-next-line no-console
+			console.log(`🔄 Forwarding to agents service: ${agentsUrl}`);
+			
+			const response = await fetchWithRetry(`${agentsUrl}/api/analyze`, {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json',
